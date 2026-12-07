@@ -218,6 +218,80 @@
       "order": 3
     },
     {
+      "slug": "spr-gestion",
+      "title": {
+        "fr": "Application de gestion pour une association d'accompagnement",
+        "en": "Management app for a learning-support charity"
+      },
+      "kind": "client",
+      "client": {
+        "name": "Savoirs Pour Réussir"
+      },
+      "period": {
+        "start": "2025-12",
+        "end": "2026-10"
+      },
+      "role": {
+        "fr": "Conception, développement et déploiement",
+        "en": "Design, development and deployment"
+      },
+      "summary": {
+        "fr": "Une application web qui permet à l'association Savoirs Pour Réussir de suivre ses apprenants, ses bénévoles et ses séances, avec tableaux de bord et exports.",
+        "en": "A web application that lets the Savoirs Pour Réussir charity track its learners, volunteers and sessions, with dashboards and exports."
+      },
+      "body": {
+        "fr": "L'association accompagne des apprenants grâce à des bénévoles répartis dans plusieurs antennes, et elle avait besoin d'un outil unique pour organiser ce travail. L'application centralise les apprenants, les séances (cours individuels ou ateliers) et l'historique de chaque accompagnement. Administrateurs, responsables d'antenne et bénévoles disposent chacun d'un accès adapté à leur rôle.\n\nDes tableaux de bord et des exports donnent une vision d'ensemble de l'activité. Les bénévoles génèrent leurs notes de frais en PDF, avec les barèmes kilométriques tenus à jour en base. L'application est déployée en production par des workflows automatisés qui sauvegardent la base avant chaque mise en ligne.",
+        "en": "The charity supports learners through volunteers spread across several local branches, and it needed a single tool to organize that work. The application brings together learners, sessions (one-to-one lessons or workshops) and the history of each learner's support. Administrators, branch managers and volunteers each get access suited to their role.\n\nDashboards and exports give an overview of the charity's activity. Volunteers generate their expense claims as PDFs, with mileage rates kept up to date in the database. The application is deployed to production through automated workflows that back up the database before every release."
+      },
+      "stack": [
+        "Python",
+        "Django",
+        "Django REST Framework",
+        "PostgreSQL",
+        "Vue 3",
+        "PrimeVue",
+        "Chart.js",
+        "Docker"
+      ],
+      "highlights": [
+        {
+          "fr": "Suivi centralisé des apprenants, des séances et de l'historique de chaque accompagnement",
+          "en": "Learners, sessions and each learner's support history, all in one place"
+        },
+        {
+          "fr": "Accès selon le rôle pour les administrateurs, les responsables d'antenne et les bénévoles",
+          "en": "Role-based access for administrators, branch managers and volunteers"
+        },
+        {
+          "fr": "Tableaux de bord, exports et notes de frais en PDF pour les bénévoles",
+          "en": "Dashboards, exports and PDF expense claims for volunteers"
+        },
+        {
+          "fr": "En production, avec une sauvegarde de la base avant chaque mise en ligne",
+          "en": "Live in production, with a database backup before every release"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/spr/statistics.webp",
+          "alt": {
+            "fr": "Tableau de bord statistiques (données fictives)",
+            "en": "Statistics dashboard (sample data)"
+          }
+        },
+        {
+          "src": "images/spr/learners.webp",
+          "alt": {
+            "fr": "Liste des apprenants avec filtres (données fictives)",
+            "en": "Learner list with filters (sample data)"
+          }
+        }
+      ],
+      "links": [],
+      "featured": false,
+      "order": 4
+    },
+    {
       "slug": "tessera",
       "title": {
         "fr": "Tessera",
