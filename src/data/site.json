@@ -7,8 +7,8 @@
       "en": "Freelance full-stack & AI engineer"
     },
     "pitch": {
-      "fr": "Je cadre, développe et mets en production vos applications web et vos projets d'IA.",
-      "en": "I scope, build and ship your web applications and AI projects."
+      "fr": "Je vous accompagne de bout en bout : du cadrage de votre besoin à la mise en production de votre application et de son IA.",
+      "en": "I support you from end to end: from scoping your needs to shipping your application and its AI to production."
     },
     "location": {
       "fr": "Paris · principalement à distance, sur site quand c'est utile",
@@ -29,8 +29,8 @@
         "en": "Scoping and technical advice"
       },
       "description": {
-        "fr": "Clarifier un besoin, challenger les specs, choisir l'architecture et arbitrer les compromis, de l'idée au MVP.",
-        "en": "Clarifying the need, challenging the specs, choosing the architecture and weighing the trade-offs, from idea to MVP."
+        "fr": "Nous clarifions votre besoin, challengeons les specs, choisissons l'architecture et arbitrons les compromis, de l'idée au MVP.",
+        "en": "We clarify your needs, challenge the specs, choose the architecture and weigh the trade-offs, from idea to MVP."
       }
     },
     {
@@ -40,8 +40,8 @@
         "en": "Custom web applications"
       },
       "description": {
-        "fr": "Front et back : Vue.js et TypeScript, Python avec Django ou FastAPI.",
-        "en": "Front end and back end: Vue.js and TypeScript, Python with Django or FastAPI."
+        "fr": "Votre application, front et back : Vue.js et TypeScript, Python avec Django ou FastAPI.",
+        "en": "Your application, front end and back end: Vue.js and TypeScript, Python with Django or FastAPI."
       }
     },
     {
@@ -51,8 +51,8 @@
         "en": "AI and LLMs in production"
       },
       "description": {
-        "fr": "RAG, agents, outils sur mesure et validation humaine, y compris des modèles servis sur site.",
-        "en": "RAG, agents, custom tools and human-in-the-loop, including models served on premises."
+        "fr": "Des LLM utiles à vos équipes : RAG, agents, outils sur mesure et validation humaine, y compris avec des modèles hébergés chez vous.",
+        "en": "LLMs your teams actually use: RAG, agents, custom tools and human-in-the-loop, including models hosted on your own servers."
       }
     },
     {
@@ -62,12 +62,146 @@
         "en": "Deployment and infrastructure"
       },
       "description": {
-        "fr": "Docker, CI/CD, VPS ou serveurs du client : une mise en production reproductible et surveillée.",
-        "en": "Docker, CI/CD, a VPS or the client's own servers: reproducible, monitored releases."
+        "fr": "Docker, CI/CD, VPS ou vos propres serveurs : des mises en production reproductibles et surveillées.",
+        "en": "Docker, CI/CD, a VPS or your own servers: reproducible, monitored releases."
       }
     }
   ],
   "projects": [
+    {
+      "slug": "deepika-rag",
+      "title": {
+        "fr": "Application RAG en production sur un corpus scientifique",
+        "en": "Production RAG application on a scientific corpus"
+      },
+      "kind": "client",
+      "client": {
+        "name": "Deepika"
+      },
+      "period": {
+        "start": "2026-03",
+        "end": null
+      },
+      "role": {
+        "fr": "Conception, développement et mise en production",
+        "en": "Design, development and release"
+      },
+      "summary": {
+        "fr": "Une application web de recherche augmentée par LLM sur plusieurs centaines de documents scientifiques.",
+        "en": "An LLM-augmented search web application over several hundred scientific documents."
+      },
+      "body": {
+        "fr": "Pipeline d'ingestion distribuée (OCR via LLM, découpage, embeddings) orchestré par Dagster et Celery, idempotent par partition et par chunk. Webapp Django/Channels avec chat WebSocket et recherche hybride vectorielle et lexicale. Déploiement multi-services Postgres pgvector, Redis et Caddy par une CI/CD GitLab complète : lint, tests, build tagué, déploiement SSH avec rollback automatique sur health-check.",
+        "en": "A distributed ingestion pipeline (LLM-based OCR, chunking, embeddings) orchestrated by Dagster and Celery, idempotent per partition and per chunk. A Django/Channels web app with WebSocket chat and hybrid vector and lexical search. Multi-service deployment with Postgres pgvector, Redis and Caddy through a full GitLab CI/CD: lint, tests, tagged build, SSH deploy with automatic rollback on health check."
+      },
+      "stack": [
+        "Python",
+        "Django",
+        "Dagster",
+        "Celery",
+        "pgvector",
+        "Docker",
+        "GitLab CI/CD"
+      ],
+      "highlights": [],
+      "images": [],
+      "links": [],
+      "featured": true,
+      "order": 1
+    },
+    {
+      "slug": "relief-cad-analysis",
+      "title": {
+        "fr": "Analyse automatique de fichiers CAO (STEP)",
+        "en": "Automatic analysis of CAD files (STEP)"
+      },
+      "kind": "client",
+      "client": {
+        "name": "Relief"
+      },
+      "period": {
+        "start": "2026-02",
+        "end": "2026-03"
+      },
+      "role": {
+        "fr": "Développement",
+        "en": "Development"
+      },
+      "summary": {
+        "fr": "Un outil qui lit des assemblages de tôlerie industrielle et en extrait la géométrie, les contacts et la nomenclature.",
+        "en": "A tool that reads industrial sheet-metal assemblies and extracts their geometry, contacts and bill of materials."
+      },
+      "body": {
+        "fr": "Extraction des caractéristiques de chaque pièce (plis, perçages, épaisseur, dimensions dépliées), détection des contacts entre pièces (soudé ou vissé), génération de la nomenclature et identification des profilés standards. Exposé par une API REST FastAPI conteneurisée avec Docker.",
+        "en": "Extracts each part's features (bends, holes, thickness, unfolded dimensions), detects contacts between parts (welded or bolted), generates the bill of materials and identifies standard profiles. Exposed through a FastAPI REST API packaged with Docker."
+      },
+      "stack": [
+        "Python",
+        "FreeCAD",
+        "FastAPI",
+        "Docker"
+      ],
+      "highlights": [],
+      "images": [],
+      "links": [],
+      "featured": true,
+      "order": 3
+    },
+    {
+      "slug": "kitware-scientific-visualization",
+      "title": {
+        "fr": "Visualisation scientifique open source",
+        "en": "Open-source scientific visualization"
+      },
+      "kind": "employer",
+      "client": {
+        "name": "Kitware"
+      },
+      "period": {
+        "start": "2024-09",
+        "end": "2025-11"
+      },
+      "role": {
+        "fr": "Ingénieur R&D C++/Python",
+        "en": "C++/Python R&D engineer"
+      },
+      "summary": {
+        "fr": "Développement de VTK et ParaView, et d'applications web de visualisation avec le framework Trame.",
+        "en": "Development of VTK and ParaView, and of visualization web apps with the Trame framework."
+      },
+      "body": {
+        "fr": "Développement d'outils open source de visualisation scientifique (VTK, ParaView) en C++ et Python, et d'applications web en Python et Vuetify avec Trame. Support client : réponses aux questions et correction de bugs.",
+        "en": "Development of open-source scientific visualization tools (VTK, ParaView) in C++ and Python, and of web apps in Python and Vuetify with Trame. Customer support: answering questions and fixing bugs."
+      },
+      "stack": [
+        "C++",
+        "Python",
+        "VTK",
+        "ParaView",
+        "Trame",
+        "Vuetify"
+      ],
+      "highlights": [],
+      "images": [
+        {
+          "src": "images/kitware/veracore-trame.webp",
+          "alt": {
+            "fr": "Tableau de bord veraCORE construit avec Trame",
+            "en": "veraCORE dashboard built with Trame"
+          }
+        },
+        {
+          "src": "images/kitware/paraview.webp",
+          "alt": {
+            "fr": "Visualisation dans ParaView",
+            "en": "Visualization in ParaView"
+          }
+        }
+      ],
+      "links": [],
+      "featured": false,
+      "order": 5
+    },
     {
       "slug": "tessera",
       "title": {
@@ -133,142 +267,8 @@
           "url": "https://play.google.com/store/apps/details?id=com.noclone.tessera"
         }
       ],
-      "featured": true,
-      "order": 1
-    },
-    {
-      "slug": "deepika-rag",
-      "title": {
-        "fr": "Application RAG en production sur un corpus scientifique",
-        "en": "Production RAG application on a scientific corpus"
-      },
-      "kind": "client",
-      "client": {
-        "name": "Deepika"
-      },
-      "period": {
-        "start": "2026-03",
-        "end": null
-      },
-      "role": {
-        "fr": "Conception, développement et mise en production",
-        "en": "Design, development and release"
-      },
-      "summary": {
-        "fr": "Une application web de recherche augmentée par LLM sur plusieurs centaines de documents scientifiques.",
-        "en": "An LLM-augmented search web application over several hundred scientific documents."
-      },
-      "body": {
-        "fr": "Pipeline d'ingestion distribuée (OCR via LLM, découpage, embeddings) orchestré par Dagster et Celery, idempotent par partition et par chunk. Webapp Django/Channels avec chat WebSocket et recherche hybride vectorielle et lexicale. Déploiement multi-services Postgres pgvector, Redis et Caddy par une CI/CD GitLab complète : lint, tests, build tagué, déploiement SSH avec rollback automatique sur health-check.",
-        "en": "A distributed ingestion pipeline (LLM-based OCR, chunking, embeddings) orchestrated by Dagster and Celery, idempotent per partition and per chunk. A Django/Channels web app with WebSocket chat and hybrid vector and lexical search. Multi-service deployment with Postgres pgvector, Redis and Caddy through a full GitLab CI/CD: lint, tests, tagged build, SSH deploy with automatic rollback on health check."
-      },
-      "stack": [
-        "Python",
-        "Django",
-        "Dagster",
-        "Celery",
-        "pgvector",
-        "Docker",
-        "GitLab CI/CD"
-      ],
-      "highlights": [],
-      "images": [],
-      "links": [],
-      "featured": true,
-      "order": 2
-    },
-    {
-      "slug": "relief-cad-analysis",
-      "title": {
-        "fr": "Analyse automatique de fichiers CAO (STEP)",
-        "en": "Automatic analysis of CAD files (STEP)"
-      },
-      "kind": "client",
-      "client": {
-        "name": "Relief"
-      },
-      "period": {
-        "start": "2026-02",
-        "end": "2026-03"
-      },
-      "role": {
-        "fr": "Développement",
-        "en": "Development"
-      },
-      "summary": {
-        "fr": "Un outil qui lit des assemblages de tôlerie industrielle et en extrait la géométrie, les contacts et la nomenclature.",
-        "en": "A tool that reads industrial sheet-metal assemblies and extracts their geometry, contacts and bill of materials."
-      },
-      "body": {
-        "fr": "Extraction des caractéristiques de chaque pièce (plis, perçages, épaisseur, dimensions dépliées), détection des contacts entre pièces (soudé ou vissé), génération de la nomenclature et identification des profilés standards. Exposé par une API REST FastAPI conteneurisée avec Docker.",
-        "en": "Extracts each part's features (bends, holes, thickness, unfolded dimensions), detects contacts between parts (welded or bolted), generates the bill of materials and identifies standard profiles. Exposed through a FastAPI REST API packaged with Docker."
-      },
-      "stack": [
-        "Python",
-        "FreeCAD",
-        "FastAPI",
-        "Docker"
-      ],
-      "highlights": [],
-      "images": [],
-      "links": [],
       "featured": false,
-      "order": 3
-    },
-    {
-      "slug": "kitware-scientific-visualization",
-      "title": {
-        "fr": "Visualisation scientifique open source",
-        "en": "Open-source scientific visualization"
-      },
-      "kind": "employer",
-      "client": {
-        "name": "Kitware"
-      },
-      "period": {
-        "start": "2024-09",
-        "end": "2025-11"
-      },
-      "role": {
-        "fr": "Ingénieur R&D C++/Python",
-        "en": "C++/Python R&D engineer"
-      },
-      "summary": {
-        "fr": "Développement de VTK et ParaView, et d'applications web de visualisation avec le framework Trame.",
-        "en": "Development of VTK and ParaView, and of visualization web apps with the Trame framework."
-      },
-      "body": {
-        "fr": "Développement d'outils open source de visualisation scientifique (VTK, ParaView) en C++ et Python, et d'applications web en Python et Vuetify avec Trame. Support client : réponses aux questions et correction de bugs.",
-        "en": "Development of open-source scientific visualization tools (VTK, ParaView) in C++ and Python, and of web apps in Python and Vuetify with Trame. Customer support: answering questions and fixing bugs."
-      },
-      "stack": [
-        "C++",
-        "Python",
-        "VTK",
-        "ParaView",
-        "Trame",
-        "Vuetify"
-      ],
-      "highlights": [],
-      "images": [
-        {
-          "src": "images/kitware/veracore-trame.webp",
-          "alt": {
-            "fr": "Tableau de bord veraCORE construit avec Trame",
-            "en": "veraCORE dashboard built with Trame"
-          }
-        },
-        {
-          "src": "images/kitware/paraview.webp",
-          "alt": {
-            "fr": "Visualisation dans ParaView",
-            "en": "Visualization in ParaView"
-          }
-        }
-      ],
-      "links": [],
-      "featured": false,
-      "order": 4
+      "order": 7
     }
   ],
   "career": [
