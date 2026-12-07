@@ -382,11 +382,35 @@
         "en": "One general-knowledge question a day, the same for everyone, to play alone or with friends. Published on the App Store and Google Play."
       },
       "body": {
-        "fr": "Application mobile conçue, développée et publiée de A à Z : du concept de jeu aux fiches des stores.",
-        "en": "A mobile app designed, built and released from scratch: from the game concept to the store listings."
+        "fr": "Chaque jour, tous les joueurs reçoivent la même question. Ils y répondent en pariant sur leur niveau de confiance, puis découvrent les réponses de leurs amis, qui restent cachées tant qu'ils n'ont pas répondu eux-mêmes. Les questions prennent plusieurs formes, comme une frise chronologique à remettre dans l'ordre, et des indices sont proposés en échange de points.\n\nL'application a été conçue, développée et publiée de A à Z : application mobile Flutter, backend Supabase, notifications, groupes d'amis avec invitations, statistiques et moments forts, et conversation intégrée avec l'équipe pour signaler un problème. Elle est disponible en plusieurs langues, dont l'allemand, et une intégration continue vérifie chaque version avant sa publication sur les stores.",
+        "en": "Every day, all players get the same question. They answer by betting on how confident they are, then see their friends' answers, which stay hidden until they have answered themselves. Questions come in several formats, such as putting a timeline in order, and hints can be bought with points.\n\nThe app was designed, built and released end to end: a Flutter mobile app, a Supabase backend, notifications, friend groups with invitations, statistics and highlights, and a built-in chat with the team for reporting problems. It is available in several languages, including German, and continuous integration checks every version before it ships to the stores."
       },
-      "stack": [],
-      "highlights": [],
+      "stack": [
+        "Flutter",
+        "Dart",
+        "Supabase",
+        "PostgreSQL",
+        "TypeScript",
+        "GitHub Actions"
+      ],
+      "highlights": [
+        {
+          "fr": "Publiée sur l'App Store et Google Play",
+          "en": "Published on the App Store and Google Play"
+        },
+        {
+          "fr": "Une question quotidienne commune, avec pari de confiance et comparaison entre amis",
+          "en": "A shared daily question, with a confidence bet and comparison between friends"
+        },
+        {
+          "fr": "Groupes d'amis, statistiques, notifications et support intégré",
+          "en": "Friend groups, statistics, notifications and built-in support"
+        },
+        {
+          "fr": "Disponible en plusieurs langues",
+          "en": "Available in several languages"
+        }
+      ],
       "images": [
         {
           "src": "images/tessera/01_question.png",
@@ -427,7 +451,7 @@
         }
       ],
       "featured": false,
-      "order": 7
+      "order": 6
     }
   ],
   "career": [
