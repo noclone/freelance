@@ -1,0 +1,35 @@
+---
+import type { Site } from "../data/schema";
+import { formatPeriod, type Lang, pick, ui } from "../lib/i18n";
+import SectionHead from "./SectionHead.astro";
+
+interface Props {
+  site: Site;
+  lang: Lang;
+}
+
+const { site, lang } = Astro.props;
+const t = ui(lang);
+---
+
+{
+  site.career.length > 0 && (
+    <section class="section" id="career" data-scene="1">
+      <div class="wrap">
+        <SectionHead kicker={t.nav.career} title={t.careerTitle} />
+        <ol class="timeline glass stagger">
+          {site.career.map((entry) => (
+            <li>
+              <span class="when">{formatPeriod(entry.period, lang)}</span>
+              <div>
+                <h3>{entry.org}</h3>
+                <span class="role">{pick(entry.role, lang)}</span>
+              </div>
+              <p>{pick(entry.description, lang)}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}

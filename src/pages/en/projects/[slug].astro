@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from "astro";
+import ProjectDetail from "../../../components/ProjectDetail.astro";
+import { loadSite } from "../../../lib/site";
+
+export const getStaticPaths = (() =>
+  loadSite().projects.map((project) => ({ params: { slug: project.slug } }))) satisfies GetStaticPaths;
+
+const { slug } = Astro.params;
+---
+
+<ProjectDetail lang="en" slug={slug} />

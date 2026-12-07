@@ -1,0 +1,43 @@
+---
+import type { Site } from "../data/schema";
+import { formatDate, type Lang, pick, ui } from "../lib/i18n";
+import SectionHead from "./SectionHead.astro";
+
+interface Props {
+  site: Site;
+  lang: Lang;
+}
+
+const { site, lang } = Astro.props;
+const t = ui(lang);
+---
+
+{
+  site.testimonials.length > 0 && (
+    <section class="section" id="testimonials" data-scene="3">
+      <div class="wrap">
+        <SectionHead kicker={t.nav.testimonials} title={t.testimonialsTitle} />
+        <div class="notes">
+          {site.testimonials.map((item) => (
+            <figure class="quote glass stagger">
+              <span class="tag">
+                <b>{item.source}</b>
+                <span>· {formatDate(item.date, lang)}</span>
+              </span>
+              <blockquote>
+                <p>{pick(item.quote, lang)}</p>
+              </blockquote>
+              <figcaption>
+                <strong>{item.author}</strong>
+                <span>
+                  {item.role} · {item.organisation}
+                </span>
+                {item.original_language !== lang && <p class="translated">{t.translatedFrom[item.original_language]}</p>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

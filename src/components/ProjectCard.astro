@@ -1,0 +1,51 @@
+---
+import type { Project } from "../data/schema";
+import { type Lang, pick } from "../lib/i18n";
+import type { GridSize, ProjectVisual as Visual } from "../lib/projects";
+import { projectPath } from "../lib/urls";
+import LinkIcon from "./LinkIcon.astro";
+import ProjectTag from "./ProjectTag.astro";
+import ProjectVisual from "./ProjectVisual.astro";
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  size: GridSize;
+  visual: Visual | undefined;
+}
+
+const { project, lang, size, visual } = Astro.props;
+---
+
+<article class:list={["proj stagger", { feature: size === "feature", third: size === "third" }]} id={`p-${project.slug}`}>
+  <div class="card glass tilt">
+    {visual && <ProjectVisual visual={visual} uid={`card-${project.slug}`} />}
+    <div class="meta">
+      <ProjectTag project={project} lang={lang} />
+      <h3><a class="card-link" href={projectPath(lang, project.slug)}>{pick(project.title, lang)}</a></h3>
+      <p>{pick(project.summary, lang)}</p>
+      {
+        project.links.length > 0 && (
+          <div class="stores">
+            {project.links.map((link) => (
+              <a class="store" href={link.url} target="_blank" rel="noopener">
+                <LinkIcon url={link.url} />
+                {pick(link.label, lang)}
+              </a>
+            ))}
+          </div>
+        )
+      }
+      {
+        project.stack.length > 0 && (
+          <div class="chips">
+            {project.stack.map((item) => (
+              <span class="chip">{item}</span>
+            ))}
+          </div>
+        )
+      }
+    </div>
+    <span class="glare"></span>
+  </div>
+</article>

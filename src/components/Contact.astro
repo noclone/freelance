@@ -1,0 +1,40 @@
+---
+import type { Site } from "../data/schema";
+import { type Lang, pick, ui } from "../lib/i18n";
+import { withBase } from "../lib/urls";
+
+interface Props {
+  site: Site;
+  lang: Lang;
+}
+
+const { site, lang } = Astro.props;
+const t = ui(lang);
+const { profile } = site;
+const external = [
+  { label: "LinkedIn", url: profile.links.linkedin },
+  { label: "GitHub", url: profile.links.github },
+  { label: "Malt", url: profile.links.malt },
+];
+---
+
+<section class="contact" id="contact" data-scene="4">
+  <div class="wrap">
+    <div class="contact-photo reveal">
+      <img src={withBase(profile.photo)} alt={`${t.contactPhotoAlt} ${profile.name}`} width="104" height="104" loading="lazy" />
+    </div>
+    <div class="kicker reveal">{t.nav.contact}</div>
+    <h2 class="h2 split">{t.contactTitle}</h2>
+    <p class="lead reveal">{pick(profile.location, lang)}</p>
+    <div class="contact-cta reveal">
+      <a href={`mailto:${profile.links.email}`} class="btn btn-primary mail magnetic">{profile.links.email} <span class="arr">→</span></a>
+      {
+        external.map((link) => (
+          <a href={link.url} class="btn magnetic" rel="noopener" target="_blank">
+            {link.label} <span class="arr">↗</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

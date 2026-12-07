@@ -1,0 +1,21 @@
+---
+import type { Site } from "../data/schema";
+import { type Lang, pick } from "../lib/i18n";
+
+interface Props {
+  site: Site;
+  lang: Lang;
+}
+
+const { site, lang } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span>© {year} {site.profile.name}</span>
+      <span>{pick(site.profile.headline, lang)}</span>
+    </div>
+  </div>
+</footer>

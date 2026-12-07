@@ -1,0 +1,54 @@
+---
+import type { Site } from "../data/schema";
+import { type Lang, pick, ui } from "../lib/i18n";
+import { heroProjects, splitLastClause, type ProjectVisual as Visual } from "../lib/projects";
+import { homePath, projectPath } from "../lib/urls";
+import ProjectTag from "./ProjectTag.astro";
+import ProjectVisual from "./ProjectVisual.astro";
+
+interface Props {
+  site: Site;
+  lang: Lang;
+  visuals: Map<string, Visual>;
+}
+
+const { site, lang, visuals } = Astro.props;
+const t = ui(lang);
+const [pitchHead, pitchTail] = splitLastClause(pick(site.profile.pitch, lang));
+const tiles = heroProjects(site.projects);
+---
+
+<section class="hero" data-scene="0">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span>{pick(site.profile.headline, lang)}</span>
+      <h1 id="hero-title">{pitchHead}{pitchTail && <span class="hl">{pitchTail}</span>}</h1>
+      <div class="hero-ctas">
+        <a href={homePath(lang, "projects")} class="btn btn-primary magnetic">{t.heroProjectsCta} <span class="arr">→</span></a>
+        <a href={homePath(lang, "contact")} class="btn magnetic">{t.heroContactCta}</a>
+      </div>
+      <p class="hero-note">{t.heroNote}</p>
+    </div>
+    {
+      tiles.length > 0 && (
+        <div class="stage" aria-label={t.heroNote}>
+          {tiles.map((project, i) => {
+            const visual = visuals.get(project.slug);
+            return (
+              <a class:list={["tile", { "t-main": i === 0 }]} href={projectPath(lang, project.slug)}>
+                {visual && <ProjectVisual visual={visual} uid={`tile-${project.slug}`} eager cells={100} />}
+                <div class="tile-label">
+                  <div>
+                    <ProjectTag project={project} lang={lang} years={false} />
+                    <strong>{pick(project.title, lang)}</strong>
+                  </div>
+                  <span class="tile-go" aria-hidden="true">→</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      )
+    }
+  </div>
+</section>

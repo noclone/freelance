@@ -1,0 +1,20 @@
+---
+import type { Project } from "../data/schema";
+import { formatYears, kindLabel, type Lang } from "../lib/i18n";
+import { clientDisplay } from "../lib/projects";
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  years?: boolean;
+}
+
+const { project, lang, years = true } = Astro.props;
+const client = clientDisplay(project, lang);
+---
+
+<span class="tag"
+  ><b>{kindLabel(project.kind, lang)}</b>{client && <span>· {client}</span>}{
+    years && <span>· {formatYears(project.period, lang)}</span>
+  }</span
+>

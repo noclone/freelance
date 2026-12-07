@@ -1,0 +1,38 @@
+---
+import type { Site } from "../data/schema";
+import { formatDate, type Lang, pick, ui } from "../lib/i18n";
+import SectionHead from "./SectionHead.astro";
+
+interface Props {
+  site: Site;
+  lang: Lang;
+}
+
+const { site, lang } = Astro.props;
+const t = ui(lang);
+const posts = [...site.posts].sort((a, b) => b.date.localeCompare(a.date));
+---
+
+{
+  posts.length > 0 && (
+    <section class="section" id="notes" data-scene="3">
+      <div class="wrap">
+        <SectionHead kicker={t.nav.notes} title={t.notesTitle} />
+        <div class="notes">
+          {posts.map((post) => (
+            <a href={post.url} class="note glass stagger" target="_blank" rel="noopener" hreflang={post.language}>
+              <span class="tag">
+                <b>LinkedIn</b>
+                <span>· {formatDate(post.date, lang)}</span>
+              </span>
+              <h3>{pick(post.title, lang)}</h3>
+              <span class="read">
+                {t.notesRead} <span class="arr">↗</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

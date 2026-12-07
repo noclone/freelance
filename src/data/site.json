@@ -1,0 +1,235 @@
+{
+  "profile": {
+    "name": "Jean Fechter",
+    "photo": "images/jean-fechter.webp",
+    "headline": {
+      "fr": "Ingénieur fullstack & IA, freelance",
+      "en": "Freelance full-stack & AI engineer"
+    },
+    "pitch": {
+      "fr": "J'accompagne mes clients de bout en bout : cadrer le besoin, concevoir, développer l'application et l'IA qu'elle intègre, puis la mettre en production.",
+      "en": "I take projects from end to end: scoping the need, designing, building the application and the AI inside it, then shipping it to production."
+    },
+    "location": {
+      "fr": "Paris · principalement à distance, sur site quand c'est utile",
+      "en": "Paris · mostly remote, on site when it helps"
+    },
+    "links": {
+      "email": "jean.fechter@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/jean-fechter-99644b227/",
+      "github": "https://github.com/noclone",
+      "malt": "https://www.malt.fr/profile/jeanfechter"
+    }
+  },
+  "services": [
+    {
+      "id": "scoping",
+      "title": { "fr": "Cadrage et conseil technique", "en": "Scoping and technical advice" },
+      "description": {
+        "fr": "Clarifier un besoin, challenger les specs, choisir l'architecture et arbitrer les compromis, de l'idée au MVP.",
+        "en": "Clarifying the need, challenging the specs, choosing the architecture and weighing the trade-offs, from idea to MVP."
+      }
+    },
+    {
+      "id": "web",
+      "title": { "fr": "Applications web sur mesure", "en": "Custom web applications" },
+      "description": {
+        "fr": "Front et back : Vue.js et TypeScript, Python avec Django ou FastAPI.",
+        "en": "Front end and back end: Vue.js and TypeScript, Python with Django or FastAPI."
+      }
+    },
+    {
+      "id": "ai",
+      "title": { "fr": "IA et LLM en production", "en": "AI and LLMs in production" },
+      "description": {
+        "fr": "RAG, agents, outils sur mesure et validation humaine, y compris des modèles servis sur site.",
+        "en": "RAG, agents, custom tools and human-in-the-loop, including models served on premises."
+      }
+    },
+    {
+      "id": "delivery",
+      "title": { "fr": "Déploiement et infrastructure", "en": "Deployment and infrastructure" },
+      "description": {
+        "fr": "Docker, CI/CD, VPS ou serveurs du client : une mise en production reproductible et surveillée.",
+        "en": "Docker, CI/CD, a VPS or the client's own servers: reproducible, monitored releases."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "tessera",
+      "title": { "fr": "Tessera", "en": "Tessera" },
+      "kind": "product",
+      "client": null,
+      "period": { "start": "2026-07", "end": null },
+      "role": { "fr": "Conception, développement et publication", "en": "Design, development and release" },
+      "summary": {
+        "fr": "Une question de culture générale par jour, la même pour tous, à jouer seul ou avec ses proches. Publiée sur l'App Store et Google Play.",
+        "en": "One general-knowledge question a day, the same for everyone, to play alone or with friends. Published on the App Store and Google Play."
+      },
+      "body": {
+        "fr": "Application mobile conçue, développée et publiée de A à Z : du concept de jeu aux fiches des stores.",
+        "en": "A mobile app designed, built and released from scratch: from the game concept to the store listings."
+      },
+      "stack": [],
+      "highlights": [],
+      "images": [
+        { "src": "images/tessera/01_question.png", "alt": { "fr": "Écran de question de Tessera", "en": "Tessera question screen" } },
+        { "src": "images/tessera/02_resultat.png", "alt": { "fr": "Écran de résultat de Tessera", "en": "Tessera result screen" } },
+        { "src": "images/tessera/04_frise.png", "alt": { "fr": "Question de frise chronologique", "en": "Timeline question" } }
+      ],
+      "links": [
+        { "label": { "fr": "App Store", "en": "App Store" }, "url": "https://apps.apple.com/app/id6801572629" },
+        { "label": { "fr": "Google Play", "en": "Google Play" }, "url": "https://play.google.com/store/apps/details?id=com.noclone.tessera" }
+      ],
+      "featured": true,
+      "order": 1
+    },
+    {
+      "slug": "deepika-rag",
+      "title": {
+        "fr": "Application RAG en production sur un corpus scientifique",
+        "en": "Production RAG application on a scientific corpus"
+      },
+      "kind": "client",
+      "client": { "name": "Deepika" },
+      "period": { "start": "2026-03", "end": null },
+      "role": { "fr": "Conception, développement et mise en production", "en": "Design, development and release" },
+      "summary": {
+        "fr": "Une application web de recherche augmentée par LLM sur plusieurs centaines de documents scientifiques.",
+        "en": "An LLM-augmented search web application over several hundred scientific documents."
+      },
+      "body": {
+        "fr": "Pipeline d'ingestion distribuée (OCR via LLM, découpage, embeddings) orchestré par Dagster et Celery, idempotent par partition et par chunk. Webapp Django/Channels avec chat WebSocket et recherche hybride vectorielle et lexicale. Déploiement multi-services Postgres pgvector, Redis et Caddy par une CI/CD GitLab complète : lint, tests, build tagué, déploiement SSH avec rollback automatique sur health-check.",
+        "en": "A distributed ingestion pipeline (LLM-based OCR, chunking, embeddings) orchestrated by Dagster and Celery, idempotent per partition and per chunk. A Django/Channels web app with WebSocket chat and hybrid vector and lexical search. Multi-service deployment with Postgres pgvector, Redis and Caddy through a full GitLab CI/CD: lint, tests, tagged build, SSH deploy with automatic rollback on health check."
+      },
+      "stack": ["Python", "Django", "Dagster", "Celery", "pgvector", "Docker", "GitLab CI/CD"],
+      "highlights": [],
+      "images": [],
+      "links": [],
+      "featured": true,
+      "order": 2
+    },
+    {
+      "slug": "relief-cad-analysis",
+      "title": {
+        "fr": "Analyse automatique de fichiers CAO (STEP)",
+        "en": "Automatic analysis of CAD files (STEP)"
+      },
+      "kind": "client",
+      "client": { "name": "Relief" },
+      "period": { "start": "2026-02", "end": "2026-03" },
+      "role": { "fr": "Développement", "en": "Development" },
+      "summary": {
+        "fr": "Un outil qui lit des assemblages de tôlerie industrielle et en extrait la géométrie, les contacts et la nomenclature.",
+        "en": "A tool that reads industrial sheet-metal assemblies and extracts their geometry, contacts and bill of materials."
+      },
+      "body": {
+        "fr": "Extraction des caractéristiques de chaque pièce (plis, perçages, épaisseur, dimensions dépliées), détection des contacts entre pièces (soudé ou vissé), génération de la nomenclature et identification des profilés standards. Exposé par une API REST FastAPI conteneurisée avec Docker.",
+        "en": "Extracts each part's features (bends, holes, thickness, unfolded dimensions), detects contacts between parts (welded or bolted), generates the bill of materials and identifies standard profiles. Exposed through a FastAPI REST API packaged with Docker."
+      },
+      "stack": ["Python", "FreeCAD", "FastAPI", "Docker"],
+      "highlights": [],
+      "images": [],
+      "links": [],
+      "featured": false,
+      "order": 3
+    },
+    {
+      "slug": "kitware-scientific-visualization",
+      "title": {
+        "fr": "Visualisation scientifique open source",
+        "en": "Open-source scientific visualization"
+      },
+      "kind": "employer",
+      "client": { "name": "Kitware" },
+      "period": { "start": "2024-09", "end": "2025-11" },
+      "role": { "fr": "Ingénieur R&D C++/Python", "en": "C++/Python R&D engineer" },
+      "summary": {
+        "fr": "Développement de VTK et ParaView, et d'applications web de visualisation avec le framework Trame.",
+        "en": "Development of VTK and ParaView, and of visualization web apps with the Trame framework."
+      },
+      "body": {
+        "fr": "Développement d'outils open source de visualisation scientifique (VTK, ParaView) en C++ et Python, et d'applications web en Python et Vuetify avec Trame. Support client : réponses aux questions et correction de bugs.",
+        "en": "Development of open-source scientific visualization tools (VTK, ParaView) in C++ and Python, and of web apps in Python and Vuetify with Trame. Customer support: answering questions and fixing bugs."
+      },
+      "stack": ["C++", "Python", "VTK", "ParaView", "Trame", "Vuetify"],
+      "highlights": [],
+      "images": [
+        { "src": "images/kitware/veracore-trame.webp", "alt": { "fr": "Tableau de bord veraCORE construit avec Trame", "en": "veraCORE dashboard built with Trame" } },
+        { "src": "images/kitware/paraview.webp", "alt": { "fr": "Visualisation dans ParaView", "en": "Visualization in ParaView" } }
+      ],
+      "links": [],
+      "featured": false,
+      "order": 4
+    }
+  ],
+  "career": [
+    {
+      "org": "Kitware",
+      "role": { "fr": "Ingénieur R&D C++/Python", "en": "C++/Python R&D engineer" },
+      "period": { "start": "2024-09", "end": "2025-11" },
+      "description": {
+        "fr": "Visualisation scientifique open source (VTK, ParaView) et applications web Trame.",
+        "en": "Open-source scientific visualization (VTK, ParaView) and Trame web apps."
+      }
+    },
+    {
+      "org": "Thales",
+      "role": { "fr": "Stage développeur C++ OpenGL", "en": "C++ OpenGL developer intern" },
+      "period": { "start": "2024-02", "end": "2024-08" },
+      "description": {
+        "fr": "Rendu de terrain 3D temps réel à l'échelle du globe en C++, OpenGL et Qt, avec forêts et bâtiments issus de données ouvertes, soleil et ombres.",
+        "en": "Real-time, globe-scale 3D terrain rendering in C++, OpenGL and Qt, with forests and buildings from open data, sun and shadows."
+      }
+    },
+    {
+      "org": "EPITA",
+      "role": { "fr": "Diplôme d'ingénieur en informatique", "en": "Computer engineering degree" },
+      "period": { "start": "2019-09", "end": "2024-08" },
+      "description": {
+        "fr": "École d'ingénieurs en informatique.",
+        "en": "Computer engineering school."
+      }
+    }
+  ],
+  "testimonials": [
+    {
+      "author": "Caroline",
+      "role": "Directrice",
+      "organisation": "Savoirs Pour Réussir Grand Est",
+      "quote": {
+        "fr": "Jean Fechter a répondu à nos attentes qu'il s'agisse de la compréhension de notre besoin, de l'accompagnement tout au long du projet et de sa réalisation. Sa compréhension de notre besoin et sa réactivité nous ont permis de gagner un temps précieux. L'équipe a particulièrement apprécié sa disponibilité et son professionnalisme.",
+        "en": "Jean Fechter met our expectations, in understanding our need, in supporting us throughout the project and in delivering it. His grasp of our need and his responsiveness saved us precious time. The team particularly appreciated his availability and professionalism."
+      },
+      "original_language": "fr",
+      "date": "2026-02-16",
+      "source": "Malt"
+    },
+    {
+      "author": "Mathieu",
+      "role": "President",
+      "organisation": "F3D-app Foundation",
+      "quote": {
+        "fr": "Encore un projet parfaitement mené par Jean malgré une complexification inattendue du scope et des modifications d'une partie profonde du code qui n'avait pas été initialement prévu. Nous avons déjà un projet en cours avec Jean dans l'enchaînement et nous nous réjouissons de cette collaboration.",
+        "en": "Another project perfectly delivered by Jean, despite an unexpected growth in scope and changes to a deep part of the code that had not been planned. We already have another project under way with Jean and we are delighted with this collaboration."
+      },
+      "original_language": "fr",
+      "date": "2025-11-24",
+      "source": "Malt"
+    },
+    {
+      "author": "Mathieu",
+      "role": "President",
+      "organisation": "F3D-app Foundation",
+      "quote": {
+        "fr": "Jean a effectué un travail efficace, communiquant très bien ses avancées et très réactif lorsque nous avons demandé des changements, ce malgré des spécifications qui ont dû évoluer un peu au cours de projet. Nous ferons évidemment appel à Jean de nouveau pour nos développements en C++.",
+        "en": "Jean did efficient work, communicating his progress very well and responding quickly when we asked for changes, even though the specifications had to evolve somewhat during the project. We will of course call on Jean again for our C++ development."
+      },
+      "original_language": "fr",
+      "date": "2025-11-23",
+      "source": "Malt"
+    }
+  ],
+  "posts": []
+}

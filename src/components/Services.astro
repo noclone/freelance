@@ -1,0 +1,37 @@
+---
+import type { Site } from "../data/schema";
+import { type Lang, pick, ui } from "../lib/i18n";
+import SectionHead from "./SectionHead.astro";
+import ServiceIcon from "./ServiceIcon.astro";
+
+interface Props {
+  site: Site;
+  lang: Lang;
+}
+
+const { site, lang } = Astro.props;
+const t = ui(lang);
+const glows = ["rgba(139,123,255,.4)", "rgba(63,224,197,.35)", "rgba(90,150,255,.4)", "rgba(255,111,174,.35)"];
+---
+
+{
+  site.services.length > 0 && (
+    <section class="section" id="services" data-scene="1">
+      <div class="wrap">
+        <SectionHead kicker={t.nav.services} title={t.servicesTitle} />
+        <div class="exp-grid">
+          {site.services.map((service, i) => (
+            <article class="exp glass stagger" style={`--c:${glows[i % glows.length]}`}>
+              <span class="num">{String(i + 1).padStart(2, "0")}</span>
+              <div class="ico">
+                <ServiceIcon id={service.id} />
+              </div>
+              <h3>{pick(service.title, lang)}</h3>
+              <p>{pick(service.description, lang)}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

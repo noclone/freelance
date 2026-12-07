@@ -1,0 +1,45 @@
+---
+import type { Site } from "../data/schema";
+import { type Lang, langs, pick, ui } from "../lib/i18n";
+import { initials } from "../lib/site";
+import { homePath } from "../lib/urls";
+
+interface Props {
+  site: Site;
+  lang: Lang;
+  alternates: Record<Lang, string>;
+}
+
+const { site, lang, alternates } = Astro.props;
+const t = ui(lang);
+const mark = initials(site.profile.name);
+const links = [
+  { id: "services", label: t.nav.services, show: site.services.length > 0 },
+  { id: "projects", label: t.nav.projects, show: site.projects.length > 0 },
+  { id: "career", label: t.nav.career, show: site.career.length > 0 },
+  { id: "notes", label: t.nav.notes, show: site.posts.length > 0 },
+  { id: "contact", label: t.nav.contact, show: true },
+].filter((link) => link.show);
+---
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href={homePath(lang)} class="logo">
+      <span class="logo-mark" aria-hidden="true">{mark}</span>
+      <span class="logo-name">{site.profile.name}<small>{pick(site.profile.headline, lang)}</small></span>
+    </a>
+    <nav class="nav-links" aria-label={t.navLabel}>
+      {links.map((link) => <a href={homePath(lang, link.id)}>{link.label}</a>)}
+    </nav>
+    <div class="lang" role="group" aria-label={t.langLabel}>
+      {
+        langs.map((code) => (
+          <a href={alternates[code]} hreflang={code} lang={code} aria-current={code === lang ? "true" : undefined}>
+            {code.toUpperCase()}
+          </a>
+        ))
+      }
+    </div>
+    <a href={homePath(lang, "contact")} class="btn btn-primary magnetic">{t.navCta} <span class="arr">→</span></a>
+  </div>
+</header>

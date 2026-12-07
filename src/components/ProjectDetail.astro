@@ -1,0 +1,161 @@
+---
+import "../styles/project.css";
+import { formatPeriod, type Lang, pick, ui } from "../lib/i18n";
+import { clientDisplay, projectVisuals, sortProjects } from "../lib/projects";
+import { loadSite } from "../lib/site";
+import { homePath, projectPath, withBase } from "../lib/urls";
+import Contact from "./Contact.astro";
+import Layout from "./Layout.astro";
+import LinkIcon from "./LinkIcon.astro";
+import ProjectTag from "./ProjectTag.astro";
+import ProjectVisual from "./ProjectVisual.astro";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const site = loadSite();
+const t = ui(lang);
+const projects = sortProjects(site.projects);
+const index = projects.findIndex((p) => p.slug === slug);
+const project = projects[index];
+if (!project) {
+  throw new Error(`Unknown project slug: ${slug}`);
+}
+const next = projects.length > 1 ? projects[(index + 1) % projects.length] : undefined;
+const visuals = await projectVisuals(site.projects, lang);
+const visual = visuals.get(project.slug);
+const client = clientDisplay(project, lang);
+const title = `${pick(project.title, lang)} — ${site.profile.name}`;
+---
+
+<Layout
+  site={site}
+  lang={lang}
+  title={title}
+  description={pick(project.summary, lang)}
+  alternates={{ fr: projectPath("fr", project.slug), en: projectPath("en", project.slug) }}
+>
+  <section class="detail-hero" data-scene="2">
+    <div class="wrap">
+      <a href={homePath(lang, "projects")} class="btn back magnetic"><span class="arr">←</span> {t.detail.back}</a>
+      <div class="detail-head">
+        <div>
+          <div class="reveal"><ProjectTag project={project} lang={lang} /></div>
+          <h1 class="h2 split">{pick(project.title, lang)}</h1>
+          <p class="lead reveal">{pick(project.summary, lang)}</p>
+        </div>
+        <dl class="facts glass reveal">
+          <div>
+            <dt>{t.detail.role}</dt>
+            <dd>{pick(project.role, lang)}</dd>
+          </div>
+          <div>
+            <dt>{t.detail.period}</dt>
+            <dd>{formatPeriod(project.period, lang)}</dd>
+          </div>
+          {
+            client && (
+              <div>
+                <dt>{t.detail.client}</dt>
+                <dd>{client}</dd>
+              </div>
+            )
+          }
+          {
+            project.stack.length > 0 && (
+              <div>
+                <dt>{t.detail.stack}</dt>
+                <dd class="chips">
+                  {project.stack.map((item) => (
+                    <span class="chip">{item}</span>
+                  ))}
+                </dd>
+              </div>
+            )
+          }
+          {
+            project.links.length > 0 && (
+              <div>
+                <dt>{t.detail.links}</dt>
+                <dd class="stores">
+                  {project.links.map((link) => (
+                    <a class="store" href={link.url} target="_blank" rel="noopener">
+                      <LinkIcon url={link.url} />
+                      {pick(link.label, lang)}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  {
+    visual && (
+      <section class="detail-visual" data-scene="1">
+        <div class="wrap">
+          {visual.kind === "pattern" ? (
+            <div class="banner glass stagger">
+              <ProjectVisual visual={visual} uid={`detail-${project.slug}`} cells={168} />
+            </div>
+          ) : visual.kind === "phones" ? (
+            <div class="gallery-phones">
+              {visual.images.map((image) => (
+                <figure class="shot-phone stagger">
+                  <img src={withBase(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <div class="gallery-screens">
+              {visual.images.map((image) => (
+                <figure class="shot-screen glass stagger">
+                  <img src={withBase(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="detail-body" data-scene="3">
+    <div class="wrap">
+      <div class="body-grid">
+        <p class="body-text reveal">{pick(project.body, lang)}</p>
+        {
+          project.highlights.length > 0 && (
+            <div class="highlights glass reveal">
+              <h2 class="kicker">{t.detail.highlights}</h2>
+              <ul>
+                {project.highlights.map((item) => (
+                  <li>{pick(item, lang)}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+      {
+        next && (
+          <a href={projectPath(lang, next.slug)} class="next glass stagger">
+            <span class="kicker">{t.detail.next}</span>
+            <span class="next-row">
+              <strong>{pick(next.title, lang)}</strong>
+              <span class="tile-go" aria-hidden="true">→</span>
+            </span>
+          </a>
+        )
+      }
+    </div>
+  </section>
+
+  <Contact site={site} lang={lang} />
+</Layout>

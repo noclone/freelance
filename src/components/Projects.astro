@@ -1,0 +1,33 @@
+---
+import type { Site } from "../data/schema";
+import { type Lang, ui } from "../lib/i18n";
+import { gridSizes, type ProjectVisual, sortProjects } from "../lib/projects";
+import ProjectCard from "./ProjectCard.astro";
+import SectionHead from "./SectionHead.astro";
+
+interface Props {
+  site: Site;
+  lang: Lang;
+  visuals: Map<string, ProjectVisual>;
+}
+
+const { site, lang, visuals } = Astro.props;
+const t = ui(lang);
+const projects = sortProjects(site.projects);
+const sizes = gridSizes(projects.length);
+---
+
+{
+  projects.length > 0 && (
+    <section class="section" id="projects" data-scene="2">
+      <div class="wrap">
+        <SectionHead kicker={t.nav.projects} title={t.projectsTitle} />
+        <div class="proj-grid">
+          {projects.map((project, i) => (
+            <ProjectCard project={project} lang={lang} size={sizes[i] ?? "half"} visual={visuals.get(project.slug)} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

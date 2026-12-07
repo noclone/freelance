@@ -1,0 +1,113 @@
+---
+import type { ProjectVisual } from "../lib/projects";
+import { withBase } from "../lib/urls";
+
+interface Props {
+  visual: ProjectVisual;
+  uid: string;
+  eager?: boolean;
+  cells?: number;
+}
+
+const { visual, uid, eager = false, cells = 84 } = Astro.props;
+const loading = eager ? "eager" : "lazy";
+const phoneClasses = ["p2", "p1", "p3"];
+const waveBars = Array.from({ length: 34 }, (_, i) => ({
+  h: Math.min(22 + Math.abs(Math.sin(i * 0.7) * 60 + Math.sin(i * 1.9) * 18), 100),
+  d: (-i * 0.09).toFixed(2),
+}));
+const badCells = new Set([9, 23, 41, 58, 66, 79, 92]);
+const gridCells = Array.from({ length: cells }, (_, i) =>
+  badCells.has(i) ? "ko" : (i * 7) % 5 < 3 ? "ok" : undefined,
+);
+const labCells = Array.from({ length: 32 }, (_, i) => {
+  const r = Math.floor(i / 8);
+  const c = i % 8;
+  return {
+    x: 146 + c * 14.5,
+    y: 92 + r * 17,
+    fill: (r + c) % 3 ? "#3fe0c5" : "#5a96ff",
+    delay: `${(-((r * 8 + c) * 0.37) % 2.8).toFixed(2)}s`,
+  };
+});
+---
+
+{
+  visual.kind === "phones" ? (
+    <div class="visual v-phones">
+      <div class="phones">
+        {visual.images.slice(0, 3).map((image, i) => (
+          <div class={`phone ${phoneClasses[i]}`}>
+            <img src={withBase(image.src)} alt={image.alt} width={image.width} height={image.height} loading={loading} decoding="async" />
+          </div>
+        ))}
+      </div>
+    </div>
+  ) : visual.kind === "screens" ? (
+    <div class:list={["visual v-screens", { single: visual.images.length === 1 }]}>
+      {visual.images.slice(0, 2).map((image, i) => (
+        <div class={`win w${i + 1}`}>
+          <div class="win-bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          <img src={withBase(image.src)} alt={image.alt} width={image.width} height={image.height} loading={loading} decoding="async" />
+        </div>
+      ))}
+    </div>
+  ) : visual.pattern === "wave" ? (
+    <div class="visual v-wave" aria-hidden="true">
+      <div class="wave">
+        {waveBars.map((bar) => (
+          <span style={`--h:${bar.h}%;--d:${bar.d}s`} />
+        ))}
+      </div>
+      <span class="arrow-flow" />
+      <div class="bubbles">
+        <div class="bubble">
+          <i style="width:90%" />
+          <i style="width:70%" />
+        </div>
+        <div class="bubble ai">
+          <i style="width:95%" />
+          <i style="width:80%" />
+          <i style="width:55%" />
+        </div>
+        <div class="bubble">
+          <i style="width:60%" />
+        </div>
+      </div>
+    </div>
+  ) : visual.pattern === "grid" ? (
+    <div class="visual v-grid" aria-hidden="true">
+      <div class="grid-cells">
+        {gridCells.map((state) => (
+          <i class={state} />
+        ))}
+      </div>
+      <span class="scan" />
+    </div>
+  ) : (
+    <div class="visual v-lab" aria-hidden="true">
+      <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={`lab-${uid}`} x1="0" x2="1">
+            <stop offset="0" stop-color="#3fe0c5" />
+            <stop offset="1" stop-color="#5a96ff" />
+          </linearGradient>
+        </defs>
+        <g class="ring" fill="none" stroke="rgba(63,224,197,.25)">
+          <circle cx="200" cy="125" r="104" stroke-dasharray="2 6" />
+          <circle cx="200" cy="125" r="84" stroke-dasharray="30 10" stroke="rgba(90,150,255,.25)" />
+        </g>
+        <rect x="134" y="80" width="132" height="90" rx="12" fill="rgba(8,20,28,.9)" stroke={`url(#lab-${uid})`} />
+        <g>
+          {labCells.map((cell) => (
+            <rect class="cell" x={cell.x} y={cell.y} width="10" height="12" rx="2.5" fill={cell.fill} style={`animation-delay:${cell.delay}`} />
+          ))}
+        </g>
+      </svg>
+    </div>
+  )
+}

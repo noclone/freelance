@@ -1,0 +1,41 @@
+---
+import { type Lang, pick } from "../lib/i18n";
+import { projectVisuals, stackUnion } from "../lib/projects";
+import { loadSite } from "../lib/site";
+import { homePath } from "../lib/urls";
+import Career from "./Career.astro";
+import Contact from "./Contact.astro";
+import Hero from "./Hero.astro";
+import Layout from "./Layout.astro";
+import Marquee from "./Marquee.astro";
+import Notes from "./Notes.astro";
+import Projects from "./Projects.astro";
+import Services from "./Services.astro";
+import Testimonials from "./Testimonials.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const site = loadSite();
+const visuals = await projectVisuals(site.projects, lang);
+const title = `${site.profile.name} — ${pick(site.profile.headline, lang)}`;
+---
+
+<Layout
+  site={site}
+  lang={lang}
+  title={title}
+  description={pick(site.profile.pitch, lang)}
+  alternates={{ fr: homePath("fr"), en: homePath("en") }}
+>
+  <Hero site={site} lang={lang} visuals={visuals} />
+  <Marquee items={stackUnion(site.projects)} />
+  <Services site={site} lang={lang} />
+  <Projects site={site} lang={lang} visuals={visuals} />
+  <Career site={site} lang={lang} />
+  <Testimonials site={site} lang={lang} />
+  <Notes site={site} lang={lang} />
+  <Contact site={site} lang={lang} />
+</Layout>
