@@ -14,6 +14,56 @@
       "fr": "Paris · principalement à distance, sur site quand c'est utile",
       "en": "Paris · mostly remote, on site when it helps"
     },
+    "themes": [
+      {
+        "fr": "Intelligence artificielle",
+        "en": "Artificial intelligence"
+      },
+      {
+        "fr": "LLM",
+        "en": "LLMs"
+      },
+      {
+        "fr": "Agents IA",
+        "en": "AI agents"
+      },
+      {
+        "fr": "RAG",
+        "en": "RAG"
+      },
+      {
+        "fr": "Applications web",
+        "en": "Web applications"
+      },
+      {
+        "fr": "Backend",
+        "en": "Back end"
+      },
+      {
+        "fr": "Frontend",
+        "en": "Front end"
+      },
+      {
+        "fr": "Visualisation 3D",
+        "en": "3D visualization"
+      },
+      {
+        "fr": "Visualisation de données",
+        "en": "Data visualization"
+      },
+      {
+        "fr": "Applications mobiles",
+        "en": "Mobile apps"
+      },
+      {
+        "fr": "Déploiement",
+        "en": "Deployment"
+      },
+      {
+        "fr": "Cadrage de projet",
+        "en": "Project scoping"
+      }
+    ],
     "links": {
       "email": "jean.fechter@gmail.com",
       "linkedin": "https://www.linkedin.com/in/jean-fechter-99644b227/",

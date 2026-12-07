@@ -46,10 +46,6 @@ export function splitLastClause(text: string): [string, string] {
   return [text.slice(0, index + 2), text.slice(index + 2)];
 }
 
-export function stackUnion(projects: readonly Project[]): string[] {
-  return [...new Set(sortProjects(projects).flatMap((p) => p.stack))];
-}
-
 async function sizeImage(image: Project["images"][number], lang: Lang): Promise<SizedImage> {
   const bytes = readFileSync(resolve(process.cwd(), "public", image.src));
   const meta = await imageMetadata(bytes, image.src);

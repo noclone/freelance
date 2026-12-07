@@ -1,6 +1,6 @@
 ---
 import { type Lang, pick } from "../lib/i18n";
-import { projectVisuals, stackUnion } from "../lib/projects";
+import { projectVisuals } from "../lib/projects";
 import { loadSite } from "../lib/site";
 import { homePath } from "../lib/urls";
 import Career from "./Career.astro";
@@ -31,7 +31,7 @@ const title = `${site.profile.name} — ${pick(site.profile.headline, lang)}`;
   alternates={{ fr: homePath("fr"), en: homePath("en") }}
 >
   <Hero site={site} lang={lang} visuals={visuals} />
-  <Marquee items={stackUnion(site.projects)} />
+  <Marquee items={site.profile.themes.map((theme) => pick(theme, lang))} />
   <Services site={site} lang={lang} />
   <Projects site={site} lang={lang} visuals={visuals} />
   <Career site={site} lang={lang} />

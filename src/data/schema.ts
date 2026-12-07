@@ -39,6 +39,7 @@ export const siteSchema = z
         headline: text,
         pitch: text,
         location: text,
+        themes: z.array(text).min(1),
         links: z
           .object({
             email: z.email(),
