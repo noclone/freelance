@@ -452,6 +452,69 @@
       ],
       "featured": false,
       "order": 6
+    },
+    {
+      "slug": "mipa",
+      "title": {
+        "fr": "mipa : piloter plusieurs agents de code IA",
+        "en": "mipa: running several AI coding agents"
+      },
+      "kind": "product",
+      "client": null,
+      "period": {
+        "start": "2026-12",
+        "end": null
+      },
+      "role": {
+        "fr": "Conception et développement",
+        "en": "Design and development"
+      },
+      "summary": {
+        "fr": "Une application de bureau pour faire travailler plusieurs agents Claude Code en parallèle, chacun dans son espace, et suivre leur avancement.",
+        "en": "A desktop app for running several Claude Code agents in parallel, each in its own workspace, and following their progress."
+      },
+      "body": {
+        "fr": "Déléguer du travail à plusieurs agents IA à la fois devient vite difficile à suivre dans un terminal. mipa réunit dans une même fenêtre les conversations, les terminaux et les tâches de chaque projet. Chaque agent travaille dans sa propre copie du dépôt git pour ne pas gêner les autres, et une liste de tâches partagée entre l'humain et les agents organise la délégation.\n\nL'application signale quand un agent a terminé, attend une permission ou pose une question. Elle affiche aussi les tâches qui tournent en arrière-plan et permet de reprendre les conversations de chaque projet. Elle est vérifiée par des tests unitaires et de bout en bout.",
+        "en": "Delegating work to several AI agents at once quickly gets hard to follow in a terminal. mipa brings each project's conversations, terminals and tasks together in one window. Each agent works in its own copy of the git repository so it doesn't get in the others' way, and a task list shared by the human and the agents organizes the delegation.\n\nThe app flags when an agent has finished, needs a permission or asks a question. It also shows background tasks and lets you resume each project's conversations. It is checked by unit and end-to-end tests."
+      },
+      "stack": [
+        "TypeScript",
+        "Electron",
+        "Vue"
+      ],
+      "highlights": [
+        {
+          "fr": "Plusieurs agents IA en parallèle, chacun dans son espace de travail isolé",
+          "en": "Several AI agents in parallel, each in its own isolated workspace"
+        },
+        {
+          "fr": "Liste de tâches partagée entre l'humain et les agents pour organiser la délégation",
+          "en": "A task list shared by the human and the agents to organize delegation"
+        },
+        {
+          "fr": "Alertes dès qu'un agent a terminé ou attend une réponse",
+          "en": "Alerts as soon as an agent finishes or needs an answer"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/mipa/coordinator-todo.webp",
+          "alt": {
+            "fr": "Un coordinateur répartit le travail entre plusieurs agents, avec la liste de tâches partagée",
+            "en": "A coordinator splitting work between agents, with the shared task list"
+          }
+        },
+        {
+          "src": "images/mipa/agent-working.webp",
+          "alt": {
+            "fr": "Un agent au travail dans son propre worktree",
+            "en": "An agent at work in its own worktree"
+          }
+        }
+      ],
+      "links": [],
+      "featured": false,
+      "order": 7
     }
   ],
   "career": [
