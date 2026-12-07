@@ -292,6 +292,76 @@
       "order": 4
     },
     {
+      "slug": "f3d-open-source",
+      "title": {
+        "fr": "F3D : visionneuse 3D open source",
+        "en": "F3D: open-source 3D viewer"
+      },
+      "kind": "open_source",
+      "client": {
+        "name": "F3D"
+      },
+      "period": {
+        "start": "2025-11",
+        "end": "2026-09"
+      },
+      "role": {
+        "fr": "Contributeur",
+        "en": "Contributor"
+      },
+      "summary": {
+        "fr": "Contributions à F3D, une visionneuse 3D rapide et minimaliste qui ouvre de nombreux formats, des contenus numériques aux données scientifiques.",
+        "en": "Contributions to F3D, a fast, minimalist 3D viewer that opens many file formats, from digital content to scientific datasets."
+      },
+      "body": {
+        "fr": "F3D permet d'ouvrir et d'afficher en quelques instants des fichiers 3D de toutes sortes. Mes contributions ont élargi ce qu'il sait lire : les maquettes de bâtiment au format IFC (BIM), intégrées jusqu'aux paquets d'installation et aux versions Android et web, et les fichiers FreeCAD. J'ai aussi ajouté de nouvelles API publiques pour décrire la scène et sauvegarder ou restaurer l'état de la visionneuse, ainsi que des bindings Java, afin que d'autres applications puissent intégrer F3D.\n\nSur l'application Android, j'ai ajouté le réglage des options de rendu, la lecture des animations, l'arborescence de la scène avec ses métadonnées et une console. J'ai aussi travaillé sur l'ergonomie de la version bureau, avec un mode d'interaction 2D et une recherche dans l'aide-mémoire des raccourcis, et j'ai relu les contributions d'autres développeurs.",
+        "en": "F3D opens and displays all kinds of 3D files in moments. My contributions widened the formats it can read: building models in the IFC (BIM) format, supported all the way to the installers and the Android and web versions, and FreeCAD files. I also added public APIs to describe the scene and to save or restore the viewer's state, plus Java bindings, so other applications can embed F3D.\n\nIn the Android app, I added rendering options, animation playback, a scene tree with its metadata, and a console. On the desktop side, I added a 2D interaction mode and search in the shortcut cheat sheet, and I reviewed contributions from other developers."
+      },
+      "stack": [
+        "C++",
+        "VTK",
+        "CMake",
+        "Kotlin",
+        "Android",
+        "Java",
+        "WebAssembly",
+        "Docker"
+      ],
+      "highlights": [
+        {
+          "fr": "Ouverture des maquettes de bâtiment IFC (BIM) et des fichiers FreeCAD, sur ordinateur, Android et le web",
+          "en": "Opens IFC (BIM) building models and FreeCAD files on desktop, Android and the web"
+        },
+        {
+          "fr": "Application Android enrichie : options de rendu, animations, arborescence de la scène et métadonnées",
+          "en": "A richer Android app: rendering options, animations, scene tree and metadata"
+        },
+        {
+          "fr": "Nouvelles API publiques et bindings Java pour intégrer la visionneuse dans d'autres logiciels",
+          "en": "New public APIs and Java bindings for embedding the viewer in other software"
+        }
+      ],
+      "images": [
+        {
+          "src": "images/f3d/freecad-bim-render.webp",
+          "alt": {
+            "fr": "Maquette BIM FreeCAD ouverte dans F3D",
+            "en": "FreeCAD BIM model opened in F3D"
+          }
+        },
+        {
+          "src": "images/f3d/scene-hierarchy.webp",
+          "alt": {
+            "fr": "Hiérarchie de scène d'un fichier FreeCAD dans F3D",
+            "en": "Scene hierarchy of a FreeCAD file in F3D"
+          }
+        }
+      ],
+      "links": [],
+      "featured": false,
+      "order": 5
+    },
+    {
       "slug": "tessera",
       "title": {
         "fr": "Tessera",
