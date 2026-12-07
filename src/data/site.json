@@ -180,44 +180,6 @@
       "order": 4
     },
     {
-      "slug": "relief-cad-analysis",
-      "title": {
-        "fr": "Analyse automatique de fichiers CAO (STEP)",
-        "en": "Automatic analysis of CAD files (STEP)"
-      },
-      "kind": "client",
-      "client": {
-        "name": "Relief"
-      },
-      "period": {
-        "start": "2026-02",
-        "end": "2026-03"
-      },
-      "role": {
-        "fr": "Développement",
-        "en": "Development"
-      },
-      "summary": {
-        "fr": "Un outil qui lit des assemblages de tôlerie industrielle et en extrait la géométrie, les contacts et la nomenclature.",
-        "en": "A tool that reads industrial sheet-metal assemblies and extracts their geometry, contacts and bill of materials."
-      },
-      "body": {
-        "fr": "Extraction des caractéristiques de chaque pièce (plis, perçages, épaisseur, dimensions dépliées), détection des contacts entre pièces (soudé ou vissé), génération de la nomenclature et identification des profilés standards. Exposé par une API REST FastAPI conteneurisée avec Docker.",
-        "en": "Extracts each part's features (bends, holes, thickness, unfolded dimensions), detects contacts between parts (welded or bolted), generates the bill of materials and identifies standard profiles. Exposed through a FastAPI REST API packaged with Docker."
-      },
-      "stack": [
-        "Python",
-        "FreeCAD",
-        "FastAPI",
-        "Docker"
-      ],
-      "highlights": [],
-      "images": [],
-      "links": [],
-      "featured": false,
-      "order": 6
-    },
-    {
       "slug": "tessera",
       "title": {
         "fr": "Tessera",
