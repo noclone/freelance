@@ -71,8 +71,8 @@
     {
       "slug": "deepika-rag",
       "title": {
-        "fr": "Application RAG en production sur un corpus scientifique",
-        "en": "Production RAG application on a scientific corpus"
+        "fr": "Assistant IA documentaire en production, dans le cloud et sur site",
+        "en": "Production AI knowledge assistant, in the cloud and on premises"
       },
       "kind": "client",
       "client": {
@@ -87,23 +87,44 @@
         "en": "Design, development and release"
       },
       "summary": {
-        "fr": "Une application web de recherche augmentée par LLM sur plusieurs centaines de documents scientifiques.",
-        "en": "An LLM-augmented search web application over several hundred scientific documents."
+        "fr": "Un assistant IA qui répond aux questions de l'équipe en s'appuyant sur plusieurs centaines de documents scientifiques et une bibliothèque de références PDF, en citant ses sources.",
+        "en": "An AI assistant that answers the team's questions from several hundred scientific documents and a library of PDF references, citing its sources."
       },
       "body": {
-        "fr": "Pipeline d'ingestion distribuée (OCR via LLM, découpage, embeddings) orchestré par Dagster et Celery, idempotent par partition et par chunk. Webapp Django/Channels avec chat WebSocket et recherche hybride vectorielle et lexicale. Déploiement multi-services Postgres pgvector, Redis et Caddy par une CI/CD GitLab complète : lint, tests, build tagué, déploiement SSH avec rollback automatique sur health-check.",
-        "en": "A distributed ingestion pipeline (LLM-based OCR, chunking, embeddings) orchestrated by Dagster and Celery, idempotent per partition and per chunk. A Django/Channels web app with WebSocket chat and hybrid vector and lexical search. Multi-service deployment with Postgres pgvector, Redis and Caddy through a full GitLab CI/CD: lint, tests, tagged build, SSH deploy with automatic rollback on health check."
+        "fr": "Les connaissances de votre équipe sont dispersées dans des centaines de documents scientifiques et de références PDF. L'assistant les rend interrogeables en langage naturel. Les documents importés, y compris des dossiers entiers, sont lus par OCR, découpés et indexés automatiquement, avec une recherche hybride à la fois sémantique et par mots-clés. L'agent appelle ses outils (recherche dans le corpus, lecture de fichiers) et soumet certaines actions à la validation d'un humain. Il produit des réponses et des notes de calcul sourcées.\n\nL'application tourne en production derrière une chaîne de déploiement complète : tests, environnement de préproduction, sauvegarde de la base avant chaque migration et retour automatique à la version précédente si la mise en ligne échoue. Une version sur site, accessible par VPN, fait tourner localement les modèles d'OCR et de langage, pour que les documents ne quittent pas l'infrastructure du client. Un jeu de questions de référence permet de mesurer la qualité des réponses à chaque évolution.",
+        "en": "The team's knowledge is spread across hundreds of scientific documents and PDF references. The assistant lets them query it all in plain language. Imported documents, including whole folders, are automatically read with OCR, split and indexed, and search combines semantic and keyword matching. The agent calls its tools (corpus search, file reading) and asks a human to approve certain actions. It produces answers and calculation notes with their sources.\n\nThe application runs in production behind a full delivery pipeline: tests, a staging environment, a database backup before every migration, and an automatic rollback if a release fails. An on-premises edition, reached over VPN, runs the OCR and language models locally, so documents never leave the client's infrastructure. A reference question set measures answer quality with every change."
       },
       "stack": [
         "Python",
         "Django",
+        "Nuxt",
+        "TypeScript",
         "Dagster",
         "Celery",
         "pgvector",
+        "Redis",
+        "Caddy",
         "Docker",
         "GitLab CI/CD"
       ],
-      "highlights": [],
+      "highlights": [
+        {
+          "fr": "Assistant conversationnel qui interroge le corpus interne et la bibliothèque de références, et cite ses sources",
+          "en": "A conversational assistant that searches the internal corpus and the reference library, and cites its sources"
+        },
+        {
+          "fr": "Import de documents et de dossiers entiers, avec OCR et indexation automatiques",
+          "en": "Upload of documents and whole folders, with automatic OCR and indexing"
+        },
+        {
+          "fr": "Version sur site avec des modèles d'IA hébergés en local : les documents restent chez le client",
+          "en": "An on-premises edition with locally hosted AI models, so documents stay on the client's servers"
+        },
+        {
+          "fr": "Mises en production sûres : préproduction, sauvegardes et retour automatique à la version précédente en cas d'échec",
+          "en": "Safe releases: staging, backups and automatic rollback on failure"
+        }
+      ],
       "images": [
         {
           "src": "images/deepika/agent-tools.webp",
