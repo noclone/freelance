@@ -164,12 +164,12 @@
         "en": "C++/Python R&D engineer"
       },
       "summary": {
-        "fr": "Développement de VTK et ParaView, et d'applications web de visualisation avec le framework Trame.",
-        "en": "Development of VTK and ParaView, and of visualization web apps with the Trame framework."
+        "fr": "Développement de VTK et ParaView, les outils de visualisation scientifique open source utilisés par la recherche et l'industrie, et d'applications web de visualisation avec Trame.",
+        "en": "Development of VTK and ParaView, the open-source scientific visualization tools used across research and industry, and of visualization web apps built with Trame."
       },
       "body": {
-        "fr": "Développement d'outils open source de visualisation scientifique (VTK, ParaView) en C++ et Python, et d'applications web en Python et Vuetify avec Trame. Support client : réponses aux questions et correction de bugs.",
-        "en": "Development of open-source scientific visualization tools (VTK, ParaView) in C++ and Python, and of web apps in Python and Vuetify with Trame. Customer support: answering questions and fixing bugs."
+        "fr": "VTK et ParaView servent à visualiser et analyser de gros volumes de données scientifiques, dans des laboratoires de recherche comme dans l'industrie. Pendant plus d'un an, j'ai fait évoluer ces outils en C++ et Python : fiabilisation de la lecture de fichiers, traitement de données distribuées sur plusieurs processus et amélioration des rendus. Chaque correction était livrée avec ses tests.\n\nJ'ai aussi conçu des applications web de visualisation en Python et Vuetify avec le framework Trame, comme des tableaux de bord métier. J'ai assuré le support des clients, en répondant à leurs questions et en corrigeant les bugs qu'ils remontaient.",
+        "en": "VTK and ParaView are used to visualize and analyze large scientific datasets, in research labs and in industry. For more than a year, I improved these tools in C++ and Python: more reliable file reading, data distributed across processes, and better rendering. Every fix shipped with its tests.\n\nI also built visualization web apps in Python and Vuetify with the Trame framework, such as business dashboards. I handled customer support too, answering questions and fixing the bugs customers reported."
       },
       "stack": [
         "C++",
@@ -179,7 +179,24 @@
         "Trame",
         "Vuetify"
       ],
-      "highlights": [],
+      "highlights": [
+        {
+          "fr": "Plus de 170 contributions à VTK, une bibliothèque de visualisation scientifique de référence",
+          "en": "Over 170 contributions to VTK, a leading scientific visualization library"
+        },
+        {
+          "fr": "Applications web de visualisation livrées avec Trame, dont des tableaux de bord métier",
+          "en": "Visualization web apps delivered with Trame, including business dashboards"
+        },
+        {
+          "fr": "Données distribuées et lecture de fichiers plus fiables pour les gros calculs scientifiques",
+          "en": "More reliable distributed data and file reading for large scientific workloads"
+        },
+        {
+          "fr": "Support direct des clients, des questions à la correction des bugs",
+          "en": "Direct customer support, from questions to bug fixes"
+        }
+      ],
       "images": [
         {
           "src": "images/kitware/veracore-trame.webp",
@@ -197,8 +214,8 @@
         }
       ],
       "links": [],
-      "featured": false,
-      "order": 4
+      "featured": true,
+      "order": 3
     },
     {
       "slug": "tessera",
