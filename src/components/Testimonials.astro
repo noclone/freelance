@@ -30,7 +30,7 @@ const t = ui(lang);
               <figcaption>
                 <strong>{item.author}</strong>
                 <span>
-                  {item.role} · {item.organisation}
+                  {pick(item.role, lang)} · {item.organisation}
                 </span>
                 {item.original_language !== lang && <p class="translated">{t.translatedFrom[item.original_language]}</p>}
               </figcaption>

@@ -58,7 +58,7 @@ export const siteSchema = z
       z
         .object({
           author: z.string().min(1),
-          role: z.string().min(1),
+          role: text,
           organisation: z.string().min(1),
           quote: text,
           original_language: z.enum(["fr", "en"]),
