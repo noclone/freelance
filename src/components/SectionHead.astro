@@ -1,7 +1,7 @@
 ---
 interface Props {
   kicker: string;
-  title: readonly [string, string];
+  title: readonly [string] | readonly [string, string];
 }
 
 const { kicker, title } = Astro.props;
@@ -10,7 +10,9 @@ const { kicker, title } = Astro.props;
 <div class="head-row">
   <div>
     <div class="kicker reveal">{kicker}</div>
-    <h2 class="h2 split">{title[0]} <em>{title[1]}</em></h2>
+    <h2 class="h2 split">
+      {title[0]}{title.length === 2 && <> <em>{title[1]}</em></>}
+    </h2>
   </div>
   <slot />
 </div>

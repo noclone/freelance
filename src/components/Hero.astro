@@ -5,6 +5,7 @@ import { heroProjects, splitLastClause, type ProjectVisual as Visual } from "../
 import { homePath, projectPath } from "../lib/urls";
 import ProjectTag from "./ProjectTag.astro";
 import ProjectVisual from "./ProjectVisual.astro";
+import ServiceIcon from "./ServiceIcon.astro";
 
 interface Props {
   site: Site;
@@ -14,7 +15,12 @@ interface Props {
 
 const { site, lang, visuals } = Astro.props;
 const t = ui(lang);
-const [pitchHead, pitchTail] = splitLastClause(pick(site.profile.pitch, lang));
+const [titleHead, titleTail] = splitLastClause(t.heroTitle);
+const flow = [
+  { label: t.heroFlow.scoping, icons: ["scoping"] },
+  { label: t.heroFlow.build, icons: ["web", "ai"] },
+  { label: t.heroFlow.delivery, icons: ["delivery"] },
+];
 const tiles = heroProjects(site.projects);
 ---
 
@@ -22,7 +28,30 @@ const tiles = heroProjects(site.projects);
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="eyebrow"><span class="dot"></span>{pick(site.profile.headline, lang)}</span>
-      <h1 id="hero-title">{pitchHead}{pitchTail && <span class="hl">{pitchTail}</span>}</h1>
+      <h1 id="hero-title">{titleHead}{titleTail && <span class="hl">{titleTail}</span>}</h1>
+      <ol class="flow" aria-label={t.heroFlowLabel}>
+        {
+          flow.map((step, i) => (
+            <li>
+              <a class="flow-step" href={homePath(lang, "services")}>
+                <span class="flow-icons">
+                  {step.icons.map((id) => (
+                    <span class="flow-ico">
+                      <ServiceIcon id={id} />
+                    </span>
+                  ))}
+                </span>
+                <span class="flow-label">{step.label}</span>
+              </a>
+              {i < flow.length - 1 && (
+                <span class="flow-arrow" aria-hidden="true">
+                  →
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ol>
       <div class="hero-ctas">
         <a href={homePath(lang, "projects")} class="btn btn-primary magnetic">{t.heroProjectsCta} <span class="arr">→</span></a>
         <a href={homePath(lang, "contact")} class="btn magnetic">{t.heroContactCta}</a>

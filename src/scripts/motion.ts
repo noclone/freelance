@@ -77,6 +77,7 @@ function heroIntro() {
     const split = SplitText.create(title, { type: "lines", mask: "lines" });
     tl.from(".hero .eyebrow", { y: 16, autoAlpha: 0, duration: 1 }, 0.1)
       .from(split.lines, { yPercent: 110, duration: 1.2, stagger: 0.08 }, 0.15)
+      .from(".flow-step, .flow-arrow", { y: 16, autoAlpha: 0, duration: 0.9, stagger: 0.07 }, 0.4)
       .from(".hero-ctas, .hero-note", { y: 20, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.5);
     if (tiles.length > 0) {
       tl.to(
